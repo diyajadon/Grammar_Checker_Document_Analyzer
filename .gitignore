@@ -6,3 +6,4 @@ temp_downloads/
 *.log
 .idea/
 .vscode/
+tesseract_bin/tesseract/
