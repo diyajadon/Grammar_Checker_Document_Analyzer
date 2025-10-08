@@ -2,532 +2,363 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>CheckWise</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CheckWise – Grammar & Document Analyzer</title>
   <style>
     body {
-      font-family: 'Inter', Arial, sans-serif;
-      background: linear-gradient(120deg, #f8fafc 0%, #e0e7ef 100%);
-      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #eef2ff, #dbeafe);
       min-height: 100vh;
-    }
-    .app-title {
-      text-align: center;
-      margin-top: 70px;
-    }
-    .app-title h1 {
-      font-size: 5rem;
-      font-weight: 700;
-      color: #4f46e5;
-      margin-bottom: 6px;
-    }
-    .app-title .subtitle {
-      font-size: 1.05rem;
-      color: #6b7280;
-      margin-top: 1px;
-      margin-bottom: 50px;
-    }
-    .nav {
-      max-width: 1100px;
-      margin: 28px auto 0 auto;
+      margin: 0;
       display: flex;
-      background: #fff;
-      border-radius: 16px;
-      box-shadow: 0 2px 18px rgba(60, 72, 100, 0.08);
-      padding: 0 24px;
-      align-items: center;
-      height: 56px;
-    }
-    .nav-btn, .nav-link {
-      flex: 1;
-      display: flex;
-      align-items: center;
       justify-content: center;
-      font-weight: 600;
-      font-size: 1.1rem;
-      color: #7b6ffb;
-      background: #fff;
-      border-radius: 12px;
-      margin: 8px 12px 8px 0;
-      padding: 0 18px;
-      height: 40px;
-      border: none;
-      box-shadow: 0 2px 8px rgba(123, 111, 251, 0.08);
-      cursor: pointer;
-      outline: none;
-      transition: background 0.25s, color 0.25s;
-      gap: 8px;
-    }
-    .nav-btn.selected, .nav-link.selected {
-      color: #fff;
-      background: linear-gradient(90deg, #7b6ffb 0%, #b6baff 100%);
-    }
-    .nav-btn:not(.selected):hover,
-    .nav-link:not(.selected):hover {
-      background: #e6e8ff;
-      color: #5a52d4;
-      box-shadow: 0 4px 12px rgba(123, 111, 251, 0.15);
-    }
-    .main-card {
-      max-width: 700px;
-      margin: 48px auto 0 auto;
-      background: #fff;
-      border-radius: 18px;
-      box-shadow: 0 4px 32px rgba(60, 72, 100, 0.10);
-      padding: 36px 32px 32px 32px;
-      margin-top: 20px;
-    }
-    .header {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: 18px;
-    }
-    .header-icon {
-      font-size: 2.2rem;
-      color: #7b6ffb;
-      margin-bottom: 6px;
-    }
-    .header-title {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #7b6ffb;
-      margin-bottom: 4px;
-    }
-    .header-desc {
-      color: #6b7280;
-      font-size: 1.08rem;
-      text-align: center;
-      margin-bottom: 18px;
-    }
-    .input-label {
-      font-weight: 600;
-      color: #3b4252;
-      margin-bottom: 6px;
-    }
-    .input-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-    .word-count {
-      color: #7b6ffb;
-      font-size: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .word-count i {
-      font-size: 1.1rem;
-    }
-    .textarea-wrapper {
-      position: relative;
-    }
-    .textarea-wrapper textarea {
-      width: 100%;
-      min-height: 120px;
-      border-radius: 8px;
-      border: 1.5px solid #e0e7ef;
-      padding: 14px 50px 14px 14px; /* extra right padding for button */
-      font-size: 1.08rem;
-      margin-bottom: 8px;
-      resize: vertical;
-      background: #f8fafc;
-      transition: border 0.2s;
-      box-sizing: border-box;
-    }
-    .textarea-wrapper textarea:focus {
-      border: 1.5px solid #7b6ffb;
-      outline: none;
-    }
-    .attach-button {
-      position: absolute;
-      bottom: 12px;
-      left: 10px;
-      background-color: #7b6ffb;
-      color: #fff;
-      padding: 8px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 1.2rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.2s ease;
-    }
-    .attach-button:hover {
-      background-color: #5a52d4;
-    }
-    #attachedFileName {
-      margin: 8px 0 0;
-      font-weight: 500;
-      color: #444;
-    }
-    textarea.readonly {
-        background-color: #f1f1f1;
-        color: #555;
-        cursor: not-allowed;
+      align-items: flex-start;
+      padding: 40px 20px;
     }
 
-    .check-btn {
+    .container {
+      background: white;
       width: 100%;
-      background: linear-gradient(90deg, #b6baff 0%, #7b6ffb 100%);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 14px 0;
-      font-size: 1.1rem;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 2px 8px rgba(123, 111, 251, 0.08);
-      transition: background 0.2s;
-      margin-top: 18px;
+      max-width: 800px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 28px;
+      color: #4338ca;
+      margin-bottom: 20px;
+    }
+
+    .tabs {
       display: flex;
-      align-items: center;
       justify-content: center;
       gap: 10px;
+      margin-bottom: 20px;
     }
-    .check-btn:disabled {
-      opacity: 0.7;
-      cursor: not-allowed;
+
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #eef2ff;
+      color: #4338ca;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
     }
-    .result {
-      background: #f4f8ff;
-      border-left: 4px solid #7b6ffb;
-      padding: 18px 18px 10px 18px;
-      margin-top: 28px;
-      border-radius: 8px;
-      color: #2d3a4a;
-      font-size: 1rem;
+
+    .tab.active {
+      background: linear-gradient(90deg, #818cf8, #6366f1);
+      color: white;
     }
+
+    .card {
+      background: #f9f9ff;
+      border-radius: 14px;
+      padding: 25px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 160px;
+      border: 1px solid #c7d2fe;
+      border-radius: 10px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+      resize: none;
+      margin-bottom: 15px;
+      background: white;
+    }
+
+    input[type="file"] {
+      width: 100%;
+      margin-bottom: 15px;
+    }
+
+    button {
+      background: linear-gradient(90deg, #818cf8, #6366f1);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      opacity: 0.9;
+      transform: scale(1.02);
+    }
+
+    .download-btn {
+      display: inline-block;
+      text-decoration: none;
+      background: linear-gradient(90deg, #818cf8, #6366f1);
+      color: white;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 600;
+      transition: 0.3s;
+      margin-top: 10px;
+    }
+
+    .download-btn:hover {
+      opacity: 0.9;
+      transform: scale(1.02);
+    }
+
+    .output {
+      margin-top: 20px;
+      padding: 15px;
+      background: #eef2ff;
+      border-radius: 10px;
+      font-size: 15px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
     .error {
-      color: #e53e3e;
+      color: #dc2626;
       font-weight: 600;
     }
-    ul {
-      margin: 0 0 0 18px;
-      padding: 0;
+
+    .loading {
+      color: #4338ca;
+      font-weight: 600;
+      animation: pulse 1.5s infinite;
     }
-    pre {
-      background: #e9eef7;
-      border-radius: 6px;
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .error-item {
+      background: white;
+      border-radius: 8px;
       padding: 10px;
-      font-size: 0.98rem;
-      overflow-x: auto;
+      margin-bottom: 10px;
+      border-left: 4px solid #818cf8;
     }
-    @media (max-width: 800px) {
-      .main-card { padding: 18px 4vw; }
-      .nav { max-width: 98vw; }
+
+    .error-item strong {
+      color: #4338ca;
+    }
+
+    .suggestion {
+      color: #10b981;
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
-  <div class="app-title">
-    <h1>CheckWise</h1>
-    <p class="subtitle">Smart Grammar and Document Scope Checker</p>
-  </div>
+  <div class="container">
+    <h1>🧠 CheckWise – Grammar & Document Analyzer</h1>
 
-  <div class="nav">
-    <button id="tabGrammar" class="nav-btn selected" type="button">
-      <i class="fa-solid fa-wand-magic-sparkles"></i> Grammar Checker
-    </button>
-    <button id="tabDoc" class="nav-link" type="button">
-      <i class="fa-regular fa-file-lines"></i> Document Analyzer
-    </button>
-  </div>
-
-  <div class="main-card">
-    <div class="header" id="headerGrammar">
-      <span class="header-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
-      <span class="header-title">Grammar Checker</span>
-      <span class="header-desc">Check and improve your text with AI-powered grammar suggestions</span>
+    <div class="tabs">
+      <div id="tabGrammar" class="tab active">Grammar Checker</div>
+      <div id="tabDoc" class="tab">Document Analyzer</div>
     </div>
 
-    <form id="grammarForm">
-      <div class="input-row">
-        <label class="input-label" for="textInput">Enter text</label>
-        <span class="word-count">
-          <i class="fa-regular fa-file-lines"></i>
-          <span id="wordCount">0 / 1000 words</span>
-        </span>
-      </div>
-
-      <div class="textarea-wrapper">
-        <textarea id="textInput" name="text"
-          placeholder="Type or paste your text here..."
-          maxlength="10000"></textarea>
-        <label for="fileAttachInput" class="attach-button">
-          <i class="fa-solid fa-paperclip"></i>
-        </label>
-        <input type="file" id="fileAttachInput"
-          accept=".pdf,.doc,.docx,.txt,.md,.rtf"
-          style="display: none;">
-      </div>
-      <div id="attachedFileName"></div>
-
-      <div style="text-align:right; margin-bottom:12px;">
-        <span id="wordLimit"
-          style="color:#e53e3e;
-            font-size:0.98rem;
-            display:none;">Word limit exceeded (max 1000 words)
-        </span>
-      </div>
-
-      <button class="check-btn" type="submit">
-        <i class="fa-solid fa-circle-check"></i> Check
-      </button>
-    </form>
-
-    <div id="output"></div>
-
-    <div class="header" id="headerDoc" style="display:none;">
-      <span class="header-icon"><i class="fa-regular fa-file-lines"></i></span>
-      <span class="header-title">Document Analyzer</span>
-      <span class="header-desc">Upload a document and provide a prompt for custom analysis</span>
+    <!-- Grammar Checker -->
+    <div id="grammarCard" class="card">
+      <form id="grammarForm">
+        <div id="textWrapper">
+          <textarea id="grammarInput" placeholder="Enter or paste text here for grammar checking..."></textarea>
+        </div>
+        <p style="text-align:center;">or</p>
+        <input type="file" id="fileAttachInput" accept=".docx,.pdf,.png,.txt,.md,.rtf" />
+        <p id="attachedFileName" style="text-align:center; font-weight:500; color:#374151;"></p>
+        <button type="submit">Check Grammar</button>
+      </form>
+      <div id="grammarOutput" class="output"></div>
     </div>
 
-    <form id="docForm" style="display:none;">
-      <label class="input-label" for="docFileInput">Upload Document</label>
-      <div id="dropArea"
-           style="border:2px dashed #b6baff;
-             border-radius:14px;
-             background:#f8fafc;
-             padding:36px 0;
-             text-align:center;
-             margin-bottom:18px;
-             cursor:pointer;
-             transition:border 0.2s;">
-        <input type="file" id="docFileInput" name="file"
-               accept=".pdf,.doc,.docx,.txt,.md,.rtf"
-               style="display:none;">
-        <div id="dropIcon" style="font-size:2.2rem; color:#b6baff;">
-          <i class="fa-solid fa-upload"></i>
-        </div>
-        <div style="font-size:1.1rem; color:#444; margin-top:8px; font-weight:600;">
-          Drop your document here
-        </div>
-        <div style="font-size:0.98rem; color:#888; margin-top:2px;">
-          or click to browse (PDF,DOCX,TXT,PNG)
-        </div>
-        <div style="font-size:0.92rem; color:#aaa; margin-top:2px;">
-          Max file size: 10MB
-        </div>
-        <div id="fileName" style="margin-top:10px;
-             color:#7b6ffb;
-             font-weight:600;"></div>
-      </div>
-      <label class="input-label" for="docPrompt">Your Requirements</label>
-      <textarea id="docPrompt" name="prompt"
-        placeholder="Describe. For example: 'technical specifications for a mobile app', 'marketing strategies for small businesses', etc."
-        style="width:100%;
-          margin-bottom:18px;
-          padding:12px;
-          border-radius:8px;
-          border:1.5px solid #e0e7ef;
-          font-size:1.08rem;
-          min-height:60px;
-          resize:vertical;"></textarea>
-      <button class="check-btn" id="analyzeBtn" type="submit" disabled>
-        <i class="fa-regular fa-file-lines"></i> Analyze
-      </button>
-    </form>
-    <div id="docOutput"></div>
+    <!-- Document Analyzer -->
+    <div id="docCard" class="card" style="display:none;">
+      <form id="docForm">
+        <input type="file" id="docFileInput" accept=".docx,.pdf,.png,.txt,.md,.rtf" />
+        <textarea id="docPrompt" placeholder="Enter instructions for document analysis..."></textarea>
+        <button type="submit">Analyze Document</button>
+      </form>
+      <div id="docOutput" class="output"></div>
+    </div>
   </div>
 
   <script>
-    // JS logic
-    const textInput = document.getElementById('textInput');
-    const wordCountSpan = document.getElementById('wordCount');
-    const wordLimitSpan = document.getElementById('wordLimit');
-    const MAX_WORDS = 1000;
-
-    const grammarFileInput = document.getElementById('fileAttachInput');
-    const grammarFileName = document.getElementById('attachedFileName');
-
-    textInput.addEventListener('input', () => {
-      const words = textInput.value.trim().split(/\s+/).filter(Boolean).length;
-      wordCountSpan.textContent = `${words} / ${MAX_WORDS} words`;
-      wordLimitSpan.style.display = words > MAX_WORDS ? 'inline' : 'none';
-    });
-
-    grammarFileInput.addEventListener('change', () => {
-      if (grammarFileInput.files && grammarFileInput.files.length > 0) {
-        grammarFileName.textContent = `Uploaded: ${grammarFileInput.files[0].name}`;
-      } else {
-        grammarFileName.textContent = '';
-      }
-    });
-
-    const tabGrammar = document.getElementById('tabGrammar');
-    const tabDoc = document.getElementById('tabDoc');
-    const grammarForm = document.getElementById('grammarForm');
-    const docForm = document.getElementById('docForm');
-    const headerGrammar = document.getElementById('headerGrammar');
-    const headerDoc = document.getElementById('headerDoc');
-    const output = document.getElementById('output');
-    const docOutput = document.getElementById('docOutput');
+    // === TAB SWITCHING ===
+    const tabGrammar = document.getElementById("tabGrammar");
+    const tabDoc = document.getElementById("tabDoc");
+    const grammarCard = document.getElementById("grammarCard");
+    const docCard = document.getElementById("docCard");
 
     tabGrammar.onclick = () => {
-      tabGrammar.classList.add('selected');
-      tabDoc.classList.remove('selected');
-      grammarForm.style.display = '';
-      headerGrammar.style.display = '';
-      docForm.style.display = 'none';
-      headerDoc.style.display = 'none';
-      output.style.display = '';
-      docOutput.style.display = 'none';
+      tabGrammar.classList.add("active");
+      tabDoc.classList.remove("active");
+      grammarCard.style.display = "block";
+      docCard.style.display = "none";
     };
 
     tabDoc.onclick = () => {
-      tabDoc.classList.add('selected');
-      tabGrammar.classList.remove('selected');
-      grammarForm.style.display = 'none';
-      headerGrammar.style.display = 'none';
-      docForm.style.display = '';
-      headerDoc.style.display = '';
-      output.style.display = 'none';
-      docOutput.style.display = '';
-      setTimeout(() => {
-        const f = document.getElementById('docFileInput');
-        if (f) {
-          f.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          f.focus();
-        }
-      }, 100);
+      tabDoc.classList.add("active");
+      tabGrammar.classList.remove("active");
+      grammarCard.style.display = "none";
+      docCard.style.display = "block";
     };
 
-    grammarForm.onsubmit = async function(e) {
+    // === GRAMMAR CHECKER ===
+    const grammarForm = document.getElementById("grammarForm");
+    const grammarInput = document.getElementById("grammarInput");
+    const grammarOutput = document.getElementById("grammarOutput");
+    const fileAttachInput = document.getElementById("fileAttachInput");
+    const textWrapper = document.getElementById("textWrapper");
+    const attachedFileName = document.getElementById("attachedFileName");
+
+    grammarInput.addEventListener("input", () => {
+      if (grammarInput.value.trim().length > 0) {
+        fileAttachInput.disabled = true;
+        attachedFileName.textContent = "";
+      } else {
+        fileAttachInput.disabled = false;
+      }
+    });
+
+    fileAttachInput.addEventListener("change", () => {
+      if (fileAttachInput.files.length > 0) {
+        const file = fileAttachInput.files[0];
+        attachedFileName.textContent = `Uploaded: ${file.name}`;
+        textWrapper.style.display = "none";
+        grammarInput.value = "";
+      } else {
+        attachedFileName.textContent = "";
+        textWrapper.style.display = "block";
+      }
+    });
+
+    grammarForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const words = textInput.value.trim().split(/\s+/).filter(Boolean).length;
-      if (words > MAX_WORDS) {
-        wordLimitSpan.style.display = 'inline';
+      grammarOutput.innerHTML = "<span class='loading'>🪄 Checking grammar...</span>";
+
+      const text = grammarInput.value.trim();
+      const file = fileAttachInput.files[0];
+      const formData = new FormData();
+
+      if (file) {
+        formData.append("file", file);
+      } else if (text) {
+        formData.append("text", text);
+      } else {
+        grammarOutput.innerHTML = `<span class="error">Please enter text or upload a file.</span>`;
+        return;
+      }
+
+      try {
+        const res = await fetch("/check-grammar/", {
+          method: "POST",
+          body: formData,
+        });
+
+        if (!res.ok) {
+          const err = await res.text();
+          throw new Error(`Server error ${res.status}: ${err}`);
+        }
+
+        const data = await res.json();
+
+        if (data.download_url) {
+          grammarOutput.innerHTML = `
+            <p>✅ Grammar check complete.</p>
+            <a href="${data.download_url}" download class="download-btn">⬇️ Download Corrected File</a>
+          `;
+        } else if (data.grammar_errors) {
+          if (data.grammar_errors.length === 0) {
+            grammarOutput.innerHTML = "<p>✅ No grammar mistakes found!</p>";
+          } else {
+            const formattedErrors = data.grammar_errors
+              .map((e, i) => `
+                <div class="error-item">
+                  <strong>Issue ${i + 1}:</strong> ${e.message}<br/>
+                  <strong>Context:</strong> ${e.context}<br/>
+                  ${e.suggestions && e.suggestions.length
+                    ? `<strong>Suggestion:</strong> <span class="suggestion">${e.suggestions.join(", ")}</span>`
+                    : ""}
+                </div>
+              `)
+              .join("");
+            grammarOutput.innerHTML = `
+              <p>✅ Grammar check complete. Found ${data.grammar_errors.length} issue(s):</p>
+              ${formattedErrors}
+            `;
+          }
+        } else {
+          grammarOutput.innerHTML = `<span class="error">No output returned.</span>`;
+        }
+
+      } catch (err) {
+        grammarOutput.innerHTML = `<span class="error">⚠️ ${err.message}</span>`;
+      }
+    });
+
+    // === DOCUMENT ANALYZER ===
+    const docForm = document.getElementById("docForm");
+    const docFileInput = document.getElementById("docFileInput");
+    const docPrompt = document.getElementById("docPrompt");
+    const docOutput = document.getElementById("docOutput");
+
+    docForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      docOutput.innerHTML = "<span class='loading'>🔍 Analyzing document...</span>";
+
+      const file = docFileInput.files[0];
+      const prompt = docPrompt.value.trim();
+
+      if (!file) {
+        docOutput.innerHTML = `<span class="error">Please upload a file.</span>`;
+        return;
+      }
+      if (!prompt) {
+        docOutput.innerHTML = `<span class="error">Please enter analysis instructions.</span>`;
         return;
       }
 
       const formData = new FormData();
-      formData.append('text', textInput.value);
-      if (grammarFileInput.files.length > 0) {
-        formData.append('file', grammarFileInput.files[0]);
-      }
-
-      output.innerHTML = 'Checking...';
+      formData.append("file", file);
+      formData.append("prompt", prompt);
 
       try {
-        const res = await fetch('/check-grammar/', {
-          method: 'POST',
-          body: formData
+        const response = await fetch(`/analyze-doc/`, {
+          method: "POST",
+          body: formData,
         });
-        const data = await res.json();
-        let html = '';
-        if (data.grammar_errors && data.grammar_errors.length > 0) {
-          html += '<div class="result"><b>Checked Text:</b><pre>' + (data.text || '') + '</pre>';
-          html += '<b>Grammar Issues:</b><ul>';
-          data.grammar_errors.forEach(err => {
-            html += '<li class="error">' + err.message;
-            if (err.suggestions && err.suggestions.length) {
-              html += ' (Suggestions: ' + err.suggestions.join(', ') + ')';
-            }
-            html += '</li>';
-          });
-          html += '</ul></div>';
-        } else if (data.error) {
-          html += '<div class="error">' + data.error + '</div>';
-        } else {
-          html += '<div class="result">No grammar issues found.</div>';
+
+        if (!response.ok) {
+          const errText = await response.text();
+          throw new Error(`Server error ${response.status}: ${errText}`);
         }
-        output.innerHTML = html;
+
+        const data = await response.json();
+
+        if (data.analyzed_text) {
+          docOutput.innerHTML = `
+            <p>✅ Document analysis complete.</p>
+            <pre style="background:#f5f6ff;padding:12px;border-radius:10px;white-space:pre-wrap;">${data.analyzed_text}</pre>
+          `;
+        } else {
+          docOutput.innerHTML = `<span class="error">No analysis result returned.</span>`;
+        }
+
       } catch (err) {
-        output.innerHTML = '<div class="error">Error: ' + err.message + '</div>';
+        docOutput.innerHTML = `<span class="error">⚠️ ${err.message}</span>`;
       }
-    };
-
-    // Document analyzer logic remains unchanged...
-
-    
-document.addEventListener("DOMContentLoaded", () => {
-  const dropArea = document.getElementById("dropArea");
-  const fileInput = document.getElementById("docFileInput");
-  const fileNameDisplay = document.getElementById("fileName");
-  const analyzeBtn = document.getElementById("analyzeBtn");
-  const docForm = document.getElementById("docForm");
-  const docOutput = document.getElementById("docOutput");
-
-  // Highlight when dragging
-  dropArea.addEventListener("dragover", (e) => {
-    e.preventDefault();
-    dropArea.style.border = "2px solid #7b6ffb";
-  });
-
-  dropArea.addEventListener("dragleave", () => {
-    dropArea.style.border = "2px dashed #b6baff";
-  });
-
-  // Handle file drop
-  dropArea.addEventListener("drop", (e) => {
-    e.preventDefault();
-    dropArea.style.border = "2px dashed #b6baff";
-    if (e.dataTransfer.files.length > 0) {
-      fileInput.files = e.dataTransfer.files;
-      updateFileName();
-    }
-  });
-
-  // Click to open file dialog
-  dropArea.addEventListener("click", () => {
-    fileInput.click();
-  });
-
-  // Handle file selection
-  fileInput.addEventListener("change", updateFileName);
-
-  function updateFileName() {
-    if (fileInput.files.length > 0) {
-      fileNameDisplay.textContent = fileInput.files[0].name;
-      analyzeBtn.disabled = false;
-    } else {
-      fileNameDisplay.textContent = "";
-      analyzeBtn.disabled = true;
-    }
-  }
-
-  // Form submission
-  docForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    if (fileInput.files.length === 0) return;
-
-    const formData = new FormData();
-    formData.append("file", fileInput.files[0]);
-    formData.append("prompt", document.getElementById("docPrompt").value);
-
-    docOutput.innerHTML = "<p style='color:#888;'>Analyzing document... ⏳</p>";
-
-    try {
-      const res = await fetch("http://localhost:8000/analyze-doc/", {
-        method: "POST",
-        body: formData,
-      });
-
-      const data = await res.json();
-
-      if (data.error) {
-        docOutput.innerHTML = `<p style="color:red;">❌ ${data.error}</p>`;
-      } else {
-        docOutput.innerHTML = `
-          <h3>📊 Analysis Results:</h3>
-          <ul>${data.scope_issues.map(i => `<li>${i}</li>`).join("")}</ul>
-        `;
-      }
-    } catch (err) {
-      docOutput.innerHTML = `<p style="color:red;">⚠️ Error: ${err.message}</p>`;
-    }
-  });
-});
-
-
+    });
   </script>
 </body>
 </html>
-

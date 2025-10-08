@@ -1,4 +1,8 @@
-__pycache__/
 venv/
-tesseract_bin/
+__pycache__/
+temp_downloads/
 .env
+*.pyc
+*.log
+.idea/
+.vscode/
